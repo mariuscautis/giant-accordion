@@ -1,0 +1,92 @@
+/* Giant Accordion — Frontend styles */
+
+.ga-accordion {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* ── Item ── */
+.ga-item {
+	width: 100%;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+/* ── Header / toggle button ── */
+.ga-item__header {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 18px 28px;
+	cursor: pointer;
+	border: none;
+	border-radius: 6px;
+	background-color: transparent;
+	text-align: left;
+	transition: background-color 0.3s ease;
+}
+
+/* ── Title ── */
+.ga-item__title {
+	flex: 1;
+	line-height: 1.3;
+	transition: color 0.3s ease;
+}
+
+/* ── Icon ── */
+.ga-item__icon {
+	display: flex;
+	align-items: center;
+	margin-left: 16px;
+	flex-shrink: 0;
+	transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ga-icon {
+	display: block;
+}
+
+.ga-item--open .ga-item__icon {
+	transform: rotate(180deg);
+}
+
+/* Plus icon morphs to minus when open */
+.ga-item--open .ga-icon--plus line:first-child {
+	transform-origin: center;
+	transform: rotate(90deg);
+	opacity: 0;
+	transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+/* ── Body (collapsible area) ── */
+.ga-item__body {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ga-item__body-inner {
+	padding: 24px 0px;
+}
+
+/* Tidy up paragraph spacing inside accordion */
+.ga-item__body-inner > * + * {
+	margin-top: 12px;
+}
+
+.ga-item__body-inner p:last-child {
+	margin-bottom: 0;
+}
+
+/* ── Focus visible (accessibility) ── */
+.ga-item__header:focus-visible {
+	outline: 3px solid #1a9ad6;
+	outline-offset: 2px;
+}
+
+.ga-item__header:focus:not(:focus-visible) {
+	outline: none;
+}

@@ -1,0 +1,74 @@
+/* Giant Accordion — Editor styles */
+
+/* ── Outer wrapper in editor ── */
+.ga-accordion-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+}
+
+/* ── Item wrapper in editor ── */
+.ga-item-editor {
+	width: 100%;
+	border-radius: 6px;
+}
+
+/* ── Header row in editor ── */
+.ga-item-editor__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+	border-radius: 6px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.ga-item-editor--open .ga-item-editor__header {
+	border-radius: 6px 6px 0 0;
+}
+
+/* ── Title rich text area ── */
+.ga-item-editor__title {
+	flex: 1;
+	outline: none;
+}
+
+/* ── Icon ── */
+.ga-item-editor__icon {
+	display: flex;
+	align-items: center;
+	margin-left: 16px;
+	flex-shrink: 0;
+	pointer-events: none;
+}
+
+/* ── Body ── */
+.ga-item-editor__body {
+	overflow: hidden;
+}
+
+/* Remove default InnerBlocks appender clutter at top level */
+.ga-accordion-editor > .block-list-appender {
+	margin-top: 8px;
+}
+
+/* Hint text for the split-marker */
+.gcb-split-marker-editor {
+	background: repeating-linear-gradient(
+		45deg,
+		#f0f4ff,
+		#f0f4ff 8px,
+		#e0eaff 8px,
+		#e0eaff 16px
+	);
+	border: 1px dashed #99b3f0;
+	border-radius: 4px;
+	padding: 8px 14px;
+	color: #4466cc;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+	margin: 8px 0;
+}
