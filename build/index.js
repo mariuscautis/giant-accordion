@@ -53,14 +53,24 @@
 
 	function ColourField( props ) {
 		/* Pull the active theme/global palette */
-		var settingsResult  = useSettings( 'color.palette' );
-		var themePalette    = ( settingsResult && settingsResult[0] ) || [];
+		var settingsResult = useSettings( 'color.palette' );
+		var rawPalette     = ( settingsResult && settingsResult[0] ) || [];
+		// Flatten — keep only plain colour entries (ignore segmented bucket objects)
+		var themePalette = [];
+		if ( rawPalette.length ) {
+			rawPalette.forEach( function ( entry ) {
+				if ( entry && typeof entry === 'object' && entry.color ) {
+					themePalette.push( entry );
+				}
+			} );
+		}
+		var hasPalette = themePalette.length > 0;
 
-		var customState     = useState( false );
-		var showCustom      = customState[0];
-		var setShowCustom   = customState[1];
+		var customState   = useState( ! hasPalette );
+		var showCustom    = customState[0];
+		var setShowCustom = customState[1];
 
-		var isTransparent   = ! props.value || props.value === 'transparent';
+		var isTransparent = ! props.value || props.value === 'transparent';
 
 		var swatchStyle = {
 			display:      'inline-block',
@@ -83,19 +93,19 @@
 				el( 'span', { style: { fontSize: 12, color: '#444' } }, isTransparent ? 'Transparent' : props.value )
 			),
 
-			/* Theme palette (ColorPalette renders theme swatches + its own "Custom colour" option) */
-			el( ColorPalette, {
-				colors:               themePalette,
-				value:                ( ! isTransparent && props.value ) || '',
+			/* Theme palette swatches — only shown when the theme defines colours */
+			hasPalette && el( ColorPalette, {
+				colors:              themePalette,
+				value:               ( ! isTransparent && props.value ) || '',
 				onChange: function ( v ) {
 					props.onChange( v || 'transparent' );
 					setShowCustom( false );
 				},
-				disableCustomColors:  true,
-				clearable:            false,
+				disableCustomColors: true,
+				clearable:           true,
 			} ),
 
-			/* Custom colour toggle */
+			/* Custom colour toggle — always visible; open by default when no palette */
 			el( 'button', {
 				type:    'button',
 				onClick: function () { setShowCustom( ! showCustom ); },
@@ -105,8 +115,8 @@
 			/* Custom colour picker (full hex/rgba + alpha) */
 			showCustom && el( 'div', { style: { marginTop: 8, border: '1px solid #e0e0e0', borderRadius: 4, overflow: 'hidden' } },
 				el( ColorPicker, {
-					color:        ( ! isTransparent && props.value ) || '#ffffff',
-					enableAlpha:  true,
+					color:       ( ! isTransparent && props.value ) || '#ffffff',
+					enableAlpha: true,
 					onChange: function ( v ) { props.onChange( v ); },
 				} ),
 				el( 'div', { style: { padding: '4px 12px 10px' } },
